@@ -1,0 +1,8 @@
+### a
+< {% request.variables.set("a",
+GET http://example.com/a
+
+### b
+GET http://example.com/b
+
+> {% client.log(

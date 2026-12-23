@@ -1,0 +1,9 @@
+# @name orphan
+< {% orphan() %}
+
+### a
+GET http://example.com HTTP/3
+
+### b
+GET http://example.com
+Bad header line

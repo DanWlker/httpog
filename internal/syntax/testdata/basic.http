@@ -1,0 +1,9 @@
+### get one
+# @name first
+# @no-redirect
+GET http://example.com/a?b={{b}}   HTTP/1.1
+Accept:   application/json  
+X-Empty:
+
+###
+example.com/no-method

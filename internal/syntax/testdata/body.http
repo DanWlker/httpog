@@ -1,0 +1,20 @@
+POST http://example.com/items
+Content-Type: application/json
+
+
+	{
+	  "id": {{id}},
+	  "name": "x"
+	}
+
+
+> {% client.test("ok", () => {}) %}
+> ./check.js
+>> out/{{id}}.json
+>>! latest.json
+
+###
+POST http://example.com/upload
+Content-Type: text/plain
+
+< ./data.txt

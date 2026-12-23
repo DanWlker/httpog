@@ -1,0 +1,143 @@
+{
+  "Document": {
+    "Path": "missing.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "unclosed variable in a header",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 2,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://h"
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 3,
+                "Col": 1
+              },
+              "Name": "X",
+              "Value": [
+                {
+                  "Pos": {
+                    "Line": 3,
+                    "Col": 4
+                  },
+                  "Name": "a"
+                }
+              ]
+            }
+          ],
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 5,
+          "Col": 1
+        },
+        "Name": "unclosed variable in the URL",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 6,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://h/",
+            {
+              "Pos": {
+                "Line": 6,
+                "Col": 14
+              },
+              "Name": "a"
+            }
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 8,
+          "Col": 1
+        },
+        "Name": "handler with nothing after \u003e",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 9,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://h"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": [
+            {
+              "Pos": {
+                "Line": 11,
+                "Col": 1
+              },
+              "Path": ""
+            }
+          ],
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 3,
+        "Col": 7
+      },
+      "Severity": "error",
+      "Message": "syntax error: missing \"}}\""
+    },
+    {
+      "Pos": {
+        "Line": 6,
+        "Col": 17
+      },
+      "Severity": "error",
+      "Message": "syntax error: missing \"}}\""
+    },
+    {
+      "Pos": {
+        "Line": 11,
+        "Col": 3
+      },
+      "Severity": "error",
+      "Message": "syntax error: missing \"path\""
+    }
+  ]
+}

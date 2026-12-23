@@ -1,0 +1,44 @@
+{
+  "Document": {
+    "Path": "url-continuation.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 1,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://example.com/api/users?page=",
+            {
+              "Pos": {
+                "Line": 3,
+                "Col": 11
+              },
+              "Name": "page"
+            },
+            "\u0026size=10"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": null
+}

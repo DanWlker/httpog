@@ -1,0 +1,53 @@
+{
+  "Document": {
+    "Path": "hidden-error.http",
+    "Imports": null,
+    "CommonScripts": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 2
+        },
+        "Code": "0"
+      }
+    ],
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 7
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 1,
+            "Col": 7
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "A",
+          "URL": [
+            "!"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 1,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "syntax error: \"={%0%}\""
+    }
+  ]
+}

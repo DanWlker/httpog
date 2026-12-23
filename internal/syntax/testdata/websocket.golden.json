@@ -1,0 +1,70 @@
+{
+  "Document": {
+    "Path": "websocket.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 1,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "WEBSOCKET",
+          "URL": [
+            "ws://example.com/socket"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            "first\n",
+            {
+              "Pos": {
+                "Line": 4,
+                "Col": 1
+              },
+              "Action": "wait-for-server"
+            },
+            "second\n",
+            {
+              "Pos": {
+                "Line": 6,
+                "Col": 1
+              },
+              "Action": ""
+            },
+            "third\n",
+            {
+              "Pos": {
+                "Line": 8,
+                "Col": 1
+              },
+              "Action": "bogus"
+            }
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 8,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "unknown === action \"bogus\": the only one is wait-for-server"
+    }
+  ]
+}

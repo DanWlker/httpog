@@ -1,0 +1,4 @@
+GET http://example.com/api
+    /users
+    ?page={{page}}
+    &size=10

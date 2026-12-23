@@ -1,0 +1,8 @@
+WEBSOCKET ws://example.com/socket
+
+first
+=== wait-for-server
+second
+===
+third
+=== bogus

@@ -1,0 +1,145 @@
+{
+  "Document": {
+    "Path": "body.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 1,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/items"
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 2,
+                "Col": 1
+              },
+              "Name": "Content-Type",
+              "Value": [
+                "application/json"
+              ]
+            }
+          ],
+          "Body": [
+            "{\n\t  \"id\": ",
+            {
+              "Pos": {
+                "Line": 6,
+                "Col": 10
+              },
+              "Name": "id"
+            },
+            ",\n\t  \"name\": \"x\"\n\t}"
+          ],
+          "Handlers": [
+            {
+              "Pos": {
+                "Line": 11,
+                "Col": 3
+              },
+              "Code": " client.test(\"ok\", () =\u003e {}) "
+            },
+            {
+              "Pos": {
+                "Line": 12,
+                "Col": 1
+              },
+              "Path": "./check.js"
+            }
+          ],
+          "Outputs": [
+            {
+              "Pos": {
+                "Line": 13,
+                "Col": 1
+              },
+              "Path": [
+                "out/",
+                {
+                  "Pos": {
+                    "Line": 13,
+                    "Col": 8
+                  },
+                  "Name": "id"
+                },
+                ".json"
+              ],
+              "Overwrite": false
+            },
+            {
+              "Pos": {
+                "Line": 14,
+                "Col": 1
+              },
+              "Path": [
+                "latest.json"
+              ],
+              "Overwrite": true
+            }
+          ]
+        }
+      },
+      {
+        "Pos": {
+          "Line": 16,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 17,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/upload"
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 18,
+                "Col": 1
+              },
+              "Name": "Content-Type",
+              "Value": [
+                "text/plain"
+              ]
+            }
+          ],
+          "Body": [
+            {
+              "Pos": {
+                "Line": 20,
+                "Col": 1
+              },
+              "Path": "./data.txt"
+            }
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": null
+}

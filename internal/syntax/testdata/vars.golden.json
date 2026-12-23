@@ -1,0 +1,155 @@
+{
+  "Document": {
+    "Path": "vars.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "host",
+        "Value": [
+          "example.com"
+        ]
+      },
+      {
+        "Pos": {
+          "Line": 2,
+          "Col": 1
+        },
+        "Name": "text",
+        "Value": [
+          "line1\nline2\ttab \\ é"
+        ]
+      },
+      {
+        "Pos": {
+          "Line": 3,
+          "Col": 1
+        },
+        "Name": "bad",
+        "Value": [
+          "a\"b 12 c"
+        ]
+      },
+      {
+        "Pos": {
+          "Line": 4,
+          "Col": 1
+        },
+        "Name": "empty",
+        "Value": null
+      }
+    ],
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 6,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://",
+            {
+              "Pos": {
+                "Line": 6,
+                "Col": 12
+              },
+              "Name": "host"
+            },
+            "/"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 8,
+          "Col": 1
+        },
+        "Name": "caller",
+        "Runs": [
+          {
+            "Pos": {
+              "Line": 9,
+              "Col": 1
+            },
+            "Target": "#t",
+            "Overrides": [
+              {
+                "Pos": {
+                  "Line": 9,
+                  "Col": 9
+                },
+                "Name": "a",
+                "Value": [
+                  "line1\nline2"
+                ]
+              },
+              {
+                "Pos": {
+                  "Line": 9,
+                  "Col": 26
+                },
+                "Name": "b",
+                "Value": [
+                  "x\"y"
+                ]
+              }
+            ]
+          }
+        ],
+        "Request": null
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 3,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "unsupported escape \"\\\"\": only \\n, \\r, \\t, \\\\ and \\uXXXX are allowed"
+    },
+    {
+      "Pos": {
+        "Line": 3,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "bad escape \"\\u12 c\": \\u needs 4 hex digits"
+    },
+    {
+      "Pos": {
+        "Line": 3,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "unsupported escape \"\\\" at the end of the text: use \\\\ for a backslash"
+    },
+    {
+      "Pos": {
+        "Line": 9,
+        "Col": 26
+      },
+      "Severity": "error",
+      "Message": "unsupported escape \"\\\"\": only \\n, \\r, \\t, \\\\ and \\uXXXX are allowed"
+    }
+  ]
+}

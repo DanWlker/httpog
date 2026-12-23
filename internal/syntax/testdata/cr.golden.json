@@ -1,0 +1,49 @@
+{
+  "Document": {
+    "Path": "cr.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 1,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/cr/more"
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 3,
+                "Col": 1
+              },
+              "Name": "Accept",
+              "Value": [
+                "a"
+              ]
+            }
+          ],
+          "Body": [
+            "line1\nline2"
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": null
+}

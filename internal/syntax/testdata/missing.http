@@ -1,0 +1,11 @@
+### unclosed variable in a header
+GET http://h
+X: {{a
+
+### unclosed variable in the URL
+GET http://h/{{a
+
+### handler with nothing after >
+GET http://h
+
+> 

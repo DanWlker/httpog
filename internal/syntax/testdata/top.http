@@ -1,0 +1,12 @@
+import ./shared.http
+import ./other.http
+= {% import { f } from './lib.js' %}
+= {% function g() {} %}
+
+run #login (@user={{name}}, @pass=x)
+run ./setup.http
+
+### main
+< {% request.variables.set("a", "1") %}
+< ./pre.js
+GET http://example.com

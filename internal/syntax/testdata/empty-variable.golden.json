@@ -1,0 +1,127 @@
+{
+  "Document": {
+    "Path": "empty-variable.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "v",
+        "Value": [
+          {
+            "Pos": {
+              "Line": 1,
+              "Col": 6
+            },
+            "Name": ""
+          }
+        ]
+      }
+    ],
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 3,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://h/",
+            {
+              "Pos": {
+                "Line": 3,
+                "Col": 14
+              },
+              "Name": " "
+            },
+            "?q=",
+            {
+              "Pos": {
+                "Line": 3,
+                "Col": 22
+              },
+              "Name": "x"
+            }
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 4,
+                "Col": 1
+              },
+              "Name": "X",
+              "Value": [
+                {
+                  "Pos": {
+                    "Line": 4,
+                    "Col": 4
+                  },
+                  "Name": ""
+                }
+              ]
+            }
+          ],
+          "Body": [
+            {
+              "Pos": {
+                "Line": 6,
+                "Col": 1
+              },
+              "Name": ""
+            },
+            ""
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 1,
+        "Col": 6
+      },
+      "Severity": "error",
+      "Message": "empty variable \"{{}}\": write a name between the braces"
+    },
+    {
+      "Pos": {
+        "Line": 3,
+        "Col": 14
+      },
+      "Severity": "error",
+      "Message": "empty variable \"{{ }}\": write a name between the braces"
+    },
+    {
+      "Pos": {
+        "Line": 4,
+        "Col": 4
+      },
+      "Severity": "error",
+      "Message": "empty variable \"{{}}\": write a name between the braces"
+    },
+    {
+      "Pos": {
+        "Line": 6,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "empty variable \"{{}}\": write a name between the braces"
+    }
+  ]
+}

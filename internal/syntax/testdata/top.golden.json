@@ -1,0 +1,134 @@
+{
+  "Document": {
+    "Path": "top.http",
+    "Imports": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Path": "./shared.http"
+      },
+      {
+        "Pos": {
+          "Line": 2,
+          "Col": 1
+        },
+        "Path": "./other.http"
+      }
+    ],
+    "CommonScripts": [
+      {
+        "Pos": {
+          "Line": 3,
+          "Col": 3
+        },
+        "Code": " import { f } from './lib.js' "
+      },
+      {
+        "Pos": {
+          "Line": 4,
+          "Col": 3
+        },
+        "Code": " function g() {} "
+      }
+    ],
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 5,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": [
+          {
+            "Pos": {
+              "Line": 6,
+              "Col": 1
+            },
+            "Target": "#login",
+            "Overrides": [
+              {
+                "Pos": {
+                  "Line": 6,
+                  "Col": 13
+                },
+                "Name": "user",
+                "Value": [
+                  {
+                    "Pos": {
+                      "Line": 6,
+                      "Col": 19
+                    },
+                    "Name": "name"
+                  }
+                ]
+              },
+              {
+                "Pos": {
+                  "Line": 6,
+                  "Col": 29
+                },
+                "Name": "pass",
+                "Value": [
+                  "x"
+                ]
+              }
+            ]
+          },
+          {
+            "Pos": {
+              "Line": 7,
+              "Col": 1
+            },
+            "Target": "./setup.http",
+            "Overrides": null
+          }
+        ],
+        "Request": null
+      },
+      {
+        "Pos": {
+          "Line": 9,
+          "Col": 1
+        },
+        "Name": "main",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 12,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": [
+            {
+              "Pos": {
+                "Line": 10,
+                "Col": 3
+              },
+              "Code": " request.variables.set(\"a\", \"1\") "
+            },
+            {
+              "Pos": {
+                "Line": 11,
+                "Col": 1
+              },
+              "Path": "./pre.js"
+            }
+          ],
+          "Method": "GET",
+          "URL": [
+            "http://example.com"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": null
+}

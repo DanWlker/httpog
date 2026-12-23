@@ -1,0 +1,9 @@
+@host = example.com  
+@text = line1\nline2\ttab \\ \u00e9
+@bad = a\"b \u12 c\
+@empty =
+
+GET http://{{host}}/
+
+### caller
+run #t (@a=line1\nline2, @b=x\"y)

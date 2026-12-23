@@ -1,0 +1,62 @@
+{
+  "Document": {
+    "Path": "unclosed.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": null,
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "a",
+        "Runs": null,
+        "Request": null
+      },
+      {
+        "Pos": {
+          "Line": 5,
+          "Col": 1
+        },
+        "Name": "b",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 6,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://example.com/b"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 2,
+        "Col": 3
+      },
+      "Severity": "error",
+      "Message": "script not closed: no %} before the next ### or the end of the file"
+    },
+    {
+      "Pos": {
+        "Line": 8,
+        "Col": 3
+      },
+      "Severity": "error",
+      "Message": "script not closed: no %} before the next ### or the end of the file"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+GET http://example.com/crlf
+Accept: a
+
+line1
+line2
