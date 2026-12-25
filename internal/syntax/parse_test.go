@@ -63,12 +63,34 @@ func FuzzParse(f *testing.F) {
 		f.Add(src)
 	}
 	f.Fuzz(func(t *testing.T, src []byte) {
-		_, diags := Parse(src, "fuzz.http")
+		doc, diags := Parse(src, "fuzz.http")
 		hasError := false
 		for _, d := range diags {
 			hasError = hasError || d.Severity == Error
 			if strings.HasPrefix(d.Message, "internal error") {
 				t.Fatalf("%s: %s", d.Message, src)
+			}
+		}
+
+		// trimTemplate trims no newline: it relies on single-line values never holding one.
+		// Error recovery can stretch a value over lines, so only error-free files are checked.
+		for _, sec := range doc.Sections {
+			if hasError || sec.Request == nil {
+				continue
+			}
+			lines := []Template{sec.Request.URL}
+			for _, h := range sec.Request.Headers {
+				lines = append(lines, h.Value)
+			}
+			for _, o := range sec.Request.Outputs {
+				lines = append(lines, o.Path)
+			}
+			for _, l := range lines {
+				for _, part := range l {
+					if s, ok := part.(Text); ok && strings.Contains(string(s), "\n") {
+						t.Fatalf("newline in single-line value %q: %q", s, src)
+					}
+				}
 			}
 		}
 

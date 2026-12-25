@@ -307,23 +307,24 @@ func (r *reader) template(n *ts.Node) Template {
 }
 
 // trimTemplate trims spaces from the start of the first part and the end of the last, when
-// those are Text.
+// those are Text. It writes into t, so pass only a template the caller owns.
 func trimTemplate(t Template) Template {
-	if len(t) == 0 {
-		return t
-	}
-	if s, ok := t[0].(Text); ok {
-		t[0] = Text(strings.TrimLeft(string(s), " \t\f"))
-	}
-	if s, ok := t[len(t)-1].(Text); ok {
-		t[len(t)-1] = Text(strings.TrimRight(string(s), " \t\f\n"))
-	}
-	if s, ok := t[len(t)-1].(Text); ok && s == "" {
-		t = t[:len(t)-1]
+	if len(t) > 0 {
+		if s, ok := t[0].(Text); ok {
+			if s = Text(strings.TrimLeft(string(s), " \t\f")); s == "" {
+				t = t[1:]
+			} else {
+				t[0] = s
+			}
+		}
 	}
 	if len(t) > 0 {
-		if s, ok := t[0].(Text); ok && s == "" {
-			t = t[1:]
+		if s, ok := t[len(t)-1].(Text); ok {
+			if s = Text(strings.TrimRight(string(s), " \t\f")); s == "" {
+				t = t[:len(t)-1]
+			} else {
+				t[len(t)-1] = s
+			}
 		}
 	}
 	return t
