@@ -1,5 +1,7 @@
 github.com/DanWlker/tree-sitter-http v0.0.0-20261223094828-65501ab9bb6f h1:G7hfWaZCreK/Nex1y73sytPOurqRlMWvbFxc5fiTU1c=
 github.com/DanWlker/tree-sitter-http v0.0.0-20261223094828-65501ab9bb6f/go.mod h1:C23gRnlo2CP2Ud8SzeNXjDg94ehyGO52yYSQxJwRT3o=
+github.com/DanWlker/tree-sitter-http v0.0.0-20261230035851-3552b68f4510 h1:gbqJBzgUSXkC6Xjj3SJD1rpE88cvsM4rYiHqejNkwiw=
+github.com/DanWlker/tree-sitter-http v0.0.0-20261230035851-3552b68f4510/go.mod h1:C23gRnlo2CP2Ud8SzeNXjDg94ehyGO52yYSQxJwRT3o=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/mattn/go-pointer v0.0.1 h1:n+XhsuGeVO6MEAp7xyEukFINEa+Quek5psIR/ylA6o0=

@@ -1,0 +1,158 @@
+{
+  "Document": {
+    "Path": "unexpected-text.http",
+    "Imports": null,
+    "CommonScripts": null,
+    "Vars": [
+      {
+        "Pos": {
+          "Line": 12,
+          "Col": 1
+        },
+        "Name": "a",
+        "Value": [
+          "1"
+        ]
+      }
+    ],
+    "Sections": [
+      {
+        "Pos": {
+          "Line": 1,
+          "Col": 1
+        },
+        "Name": "typo",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 2,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://y"
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 3,
+                "Col": 1
+              },
+              "Name": "A",
+              "Value": [
+                "b"
+              ]
+            }
+          ],
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 4,
+          "Col": 1
+        },
+        "Name": "after the typo",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 5,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://two"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 7,
+          "Col": 1
+        },
+        "Name": "continuation",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 8,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://h/a/b"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 11,
+          "Col": 1
+        },
+        "Name": "misplaced",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 13,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "import"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
+      }
+    ]
+  },
+  "Diagnostics": [
+    {
+      "Pos": {
+        "Line": 2,
+        "Col": 14
+      },
+      "Severity": "error",
+      "Message": "\"GET http://y z\" is not a valid request line: a URL can't contain spaces"
+    },
+    {
+      "Pos": {
+        "Line": 9,
+        "Col": 6
+      },
+      "Severity": "error",
+      "Message": "\"/b c\" is not a valid request line: a URL can't contain spaces"
+    },
+    {
+      "Pos": {
+        "Line": 13,
+        "Col": 8
+      },
+      "Severity": "error",
+      "Message": "\"import other.http\" is not a valid request line: a URL can't contain spaces"
+    }
+  ]
+}
