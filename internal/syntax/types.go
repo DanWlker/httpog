@@ -114,7 +114,7 @@ func (Text) isPart() {}
 func (Var) isPart()  {}
 
 // Body is the request body: Text and Var parts, `< file` inputs and, in WEBSOCKET requests,
-// `===` message separators. Leading and trailing whitespace is trimmed (spec §4.1.3).
+// `===` message separators. Trailing blank lines are dropped (see body() in parse.go).
 type Body []BodyPart
 
 // BodyPart is Text, Var, InputFile or MessageSeparator.

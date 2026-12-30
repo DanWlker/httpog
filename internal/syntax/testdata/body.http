@@ -32,3 +32,24 @@ POST http://example.com/only-file
 < ./a.json
 
 
+
+###
+POST http://example.com/trailing-spaces
+
+x  
+   
+
+
+###
+POST http://example.com/blank-before-file
+
+mid
+
+< ./f.txt
+end
+
+###
+POST http://example.com/spaces-after-variable
+
+{{a}}   
+

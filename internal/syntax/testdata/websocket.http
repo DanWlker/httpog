@@ -14,3 +14,17 @@ one
 ===
 
 
+
+###
+WEBSOCKET ws://example.com/blank-lines
+
+  padded  
+===
+
+blank-around
+   
+===
+
+
+===
+last

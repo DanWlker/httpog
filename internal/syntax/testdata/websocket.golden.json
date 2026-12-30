@@ -88,6 +88,56 @@
           "Handlers": null,
           "Outputs": null
         }
+      },
+      {
+        "Pos": {
+          "Line": 18,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 19,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "WEBSOCKET",
+          "URL": [
+            "ws://example.com/blank-lines"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            "  padded  ",
+            {
+              "Pos": {
+                "Line": 22,
+                "Col": 1
+              },
+              "Action": "send"
+            },
+            "\nblank-around",
+            {
+              "Pos": {
+                "Line": 26,
+                "Col": 1
+              },
+              "Action": "send"
+            },
+            {
+              "Pos": {
+                "Line": 29,
+                "Col": 1
+              },
+              "Action": "send"
+            },
+            "last"
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
       }
     ]
   },

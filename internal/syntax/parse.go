@@ -367,13 +367,21 @@ func (r *reader) body(n *ts.Node) Body {
 			b = append(b, Text(r.src[at:end]))
 		}
 	}
-	// The line break before a `<` or `===` line belongs to that line, not to the text: `mid`
-	// then `< f.txt` sends `mid` and the file, as ijhttp does.
-	textBeforeLine := func(start uint) {
-		if start > at && r.src[start-1] == '\n' {
-			start--
+	// Text that ends at a `<` line, a `===` line or the end of the body loses its trailing blank
+	// lines and its last line break, and keeps everything else, as in ijhttp: `\t}  ` then
+	// blank lines sends `\t}  `. The spec (§4.2.2) says whitespace around the body is trimmed,
+	// but its only example is blank lines, and ijhttp keeps indents and trailing spaces.
+	textBeforeLine := func(end uint) {
+		s := string(r.src[at:end])
+		last := strings.LastIndexFunc(s, func(c rune) bool { return !strings.ContainsRune(" \t\f\n", c) })
+		if last < 0 && (at == n.StartByte() || r.src[at-1] == '\n') {
+			s = "" // only blank lines
+		} else if i := strings.IndexByte(s[last+1:], '\n'); i >= 0 {
+			s = s[:last+1+i] // spaces after a {{variable}} are kept, like any line's
 		}
-		text(start)
+		if s != "" {
+			b = append(b, Text(s))
+		}
 	}
 	for _, c := range r.children(n) {
 		switch c.Kind() {
@@ -402,22 +410,7 @@ func (r *reader) body(n *ts.Node) Body {
 		}
 		at = c.EndByte()
 	}
-	text(n.EndByte())
-
-	// Trim the body's ends (spec §4.1.3). A `< file` is sent as is, so only Text is trimmed.
-	if len(b) == 0 {
-		return nil
-	}
-	if s, ok := b[0].(Text); ok {
-		b[0] = Text(strings.TrimLeft(string(s), " \t\f\n"))
-	}
-	if s, ok := b[len(b)-1].(Text); ok {
-		b[len(b)-1] = Text(strings.TrimRight(string(s), " \t\f\n"))
-	}
-	// An end that held only blank lines, as after a last `< file` or `===`, is now empty.
-	if b = slices.DeleteFunc(b, func(p BodyPart) bool { return p == Text("") }); len(b) == 0 {
-		return nil
-	}
+	textBeforeLine(n.EndByte())
 	return b
 }
 

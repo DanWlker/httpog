@@ -37,7 +37,7 @@
             }
           ],
           "Body": [
-            "{\n\t  \"id\": ",
+            "\t{\n\t  \"id\": ",
             {
               "Pos": {
                 "Line": 6,
@@ -202,6 +202,102 @@
               },
               "Path": "./a.json"
             }
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 36,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 37,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/trailing-spaces"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            "x  "
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 43,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 44,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/blank-before-file"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            "mid",
+            {
+              "Pos": {
+                "Line": 48,
+                "Col": 1
+              },
+              "Path": "./f.txt"
+            },
+            "end"
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 51,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 52,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/spaces-after-variable"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            {
+              "Pos": {
+                "Line": 54,
+                "Col": 1
+              },
+              "Name": "a"
+            },
+            "   "
           ],
           "Handlers": null,
           "Outputs": null
