@@ -40,7 +40,7 @@
                 "Line": 6,
                 "Col": 1
               },
-              "Action": ""
+              "Action": "send"
             },
             "third\n",
             {
@@ -48,7 +48,7 @@
                 "Line": 8,
                 "Col": 1
               },
-              "Action": "bogus"
+              "Action": "send"
             }
           ],
           "Handlers": null,

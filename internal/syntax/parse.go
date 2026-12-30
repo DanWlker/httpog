@@ -360,11 +360,17 @@ func (r *reader) body(n *ts.Node) Body {
 			b = append(b, InputFile{Pos: pos(&c), Path: strings.TrimSpace(r.field(&c, "path"))})
 		case "message_separator":
 			text(c.StartByte())
-			action := strings.TrimSpace(r.field(&c, "action"))
-			if action != "" && action != "wait-for-server" {
+			// Checked here, not in run/: the actions are a fixed part of the file format, like
+			// escapes, not something that depends on what the client supports.
+			sep := MessageSeparator{Pos: pos(&c)}
+			switch action := strings.TrimSpace(r.field(&c, "action")); action {
+			case "":
+			case "wait-for-server":
+				sep.Action = WaitForServer
+			default:
 				r.report(&c, Error, "unknown === action %q: the only one is wait-for-server", action)
 			}
-			b = append(b, MessageSeparator{Pos: pos(&c), Action: action})
+			b = append(b, sep)
 		default:
 			r.reportUnexpectedIfNamed(n, &c)
 			continue

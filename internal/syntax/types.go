@@ -126,11 +126,28 @@ type InputFile struct {
 	Path string
 }
 
-// MessageSeparator is a `===` line in a WEBSOCKET body. Action is empty or `wait-for-server`.
+// MessageSeparator is a `===` line in a WEBSOCKET body.
 type MessageSeparator struct {
 	Pos    Pos
-	Action string
+	Action SeparatorAction
 }
+
+// SeparatorAction is what a `===` line does before the next message.
+type SeparatorAction int
+
+const (
+	Send          SeparatorAction = iota // `===`: send the next message straight away
+	WaitForServer                        // `=== wait-for-server`: wait for one server message first
+)
+
+func (a SeparatorAction) String() string {
+	if a == WaitForServer {
+		return "wait-for-server"
+	}
+	return "send"
+}
+
+func (a SeparatorAction) MarshalText() ([]byte, error) { return []byte(a.String()), nil }
 
 func (Text) isBodyPart()             {}
 func (Var) isBodyPart()              {}
