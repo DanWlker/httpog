@@ -41,6 +41,26 @@
         },
         "Name": "empty",
         "Value": null
+      },
+      {
+        "Pos": {
+          "Line": 5,
+          "Col": 1
+        },
+        "Name": "emoji",
+        "Value": [
+          "😀"
+        ]
+      },
+      {
+        "Pos": {
+          "Line": 6,
+          "Col": 1
+        },
+        "Name": "lone",
+        "Value": [
+          "a�b � �A"
+        ]
       }
     ],
     "Sections": [
@@ -53,7 +73,7 @@
         "Runs": null,
         "Request": {
           "Pos": {
-            "Line": 6,
+            "Line": 8,
             "Col": 1
           },
           "Directives": null,
@@ -63,7 +83,7 @@
             "http://",
             {
               "Pos": {
-                "Line": 6,
+                "Line": 8,
                 "Col": 12
               },
               "Name": "host"
@@ -79,21 +99,21 @@
       },
       {
         "Pos": {
-          "Line": 8,
+          "Line": 10,
           "Col": 1
         },
         "Name": "caller",
         "Runs": [
           {
             "Pos": {
-              "Line": 9,
+              "Line": 11,
               "Col": 1
             },
             "Target": "#t",
             "Overrides": [
               {
                 "Pos": {
-                  "Line": 9,
+                  "Line": 11,
                   "Col": 9
                 },
                 "Name": "a",
@@ -103,7 +123,7 @@
               },
               {
                 "Pos": {
-                  "Line": 9,
+                  "Line": 11,
                   "Col": 26
                 },
                 "Name": "b",
@@ -145,7 +165,31 @@
     },
     {
       "Pos": {
-        "Line": 9,
+        "Line": 6,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "bad escape \"\\uD83D\": a surrogate needs its pair, as in \\uD83D\\uDE00"
+    },
+    {
+      "Pos": {
+        "Line": 6,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "bad escape \"\\uDE00\": a surrogate needs its pair, as in \\uD83D\\uDE00"
+    },
+    {
+      "Pos": {
+        "Line": 6,
+        "Col": 1
+      },
+      "Severity": "error",
+      "Message": "bad escape \"\\uD83D\": a surrogate needs its pair, as in \\uD83D\\uDE00"
+    },
+    {
+      "Pos": {
+        "Line": 11,
         "Col": 26
       },
       "Severity": "error",

@@ -1,5 +1,5 @@
 import ./shared.http
-import ./other.http
+import ./other.http  	
 = {% import { f } from './lib.js' %}
 = {% function g() {} %}
 

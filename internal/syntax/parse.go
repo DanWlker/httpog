@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf16"
 	"unicode/utf8"
 
 	tshttp "github.com/DanWlker/tree-sitter-http/bindings/go"
@@ -126,7 +127,7 @@ func (r *reader) document(root *ts.Node) {
 	for _, c := range r.children(root) {
 		switch c.Kind() {
 		case "import":
-			r.doc.Imports = append(r.doc.Imports, Import{Pos: pos(&c), Path: r.field(&c, "path")})
+			r.doc.Imports = append(r.doc.Imports, Import{Pos: pos(&c), Path: strings.TrimSpace(r.field(&c, "path"))})
 		case "common_script":
 			if s, ok := r.script(&c).(InlineScript); ok {
 				r.doc.CommonScripts = append(r.doc.CommonScripts, s)
@@ -438,8 +439,25 @@ func (r *reader) unescape(t Template, at Pos) Template {
 					rest = after[1:]
 					continue
 				}
-				out.WriteRune(rune(code))
-				rest = after[5:]
+				ch, n := rune(code), 5
+				if utf16.IsSurrogate(ch) {
+					// Characters past U+FFFF, such as emoji, are written as a pair: \uD83D\uDE00.
+					low := after[5:]
+					if len(low) >= 6 && low[:2] == `\u` {
+						lc, err := strconv.ParseUint(low[2:6], 16, 32)
+						if d := utf16.DecodeRune(ch, rune(lc)); err == nil && d != utf8.RuneError {
+							ch, n = d, 11
+						}
+					}
+					if n == 5 {
+						r.diags = append(r.diags, Diagnostic{
+							Pos: at, Severity: Error,
+							Message: fmt.Sprintf(`bad escape "\%s": a surrogate needs its pair, as in \uD83D\uDE00`, after[:5]),
+						})
+					}
+				}
+				out.WriteRune(ch)
+				rest = after[n:]
 				continue
 			default:
 				ch, size := utf8.DecodeRuneInString(after)

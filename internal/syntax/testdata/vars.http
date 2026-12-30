@@ -2,6 +2,8 @@
 @text = line1\nline2\ttab \\ \u00e9
 @bad = a\"b \u12 c\
 @empty =
+@emoji = \uD83D\uDE00
+@lone = a\uD83Db \uDE00 \uD83D\u0041
 
 GET http://{{host}}/
 
