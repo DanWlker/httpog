@@ -144,7 +144,7 @@
         "Col": 6
       },
       "Severity": "error",
-      "Message": "\"/b c\" is not a valid request line: a URL can't contain spaces"
+      "Message": "\"GET http://h/a\\n  /b c\" is not a valid request line: a URL can't contain spaces"
     },
     {
       "Pos": {

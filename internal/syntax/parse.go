@@ -271,12 +271,9 @@ func (r *reader) request(n *ts.Node) *Request {
 				break
 			}
 			// The line isn't always meant as a request (a misplaced `import x` reads as the URL
-			// `import`), so the message quotes the line rather than calling a part of it the URL.
-			start := c.StartByte()
-			for start > 0 && r.src[start-1] != '\n' {
-				start--
-			}
-			line := strings.TrimSpace(string(r.src[start:c.EndByte()]))
+			// `import`), so the message quotes the request line, all its lines if the URL
+			// continues, rather than calling a part of it the URL.
+			line := strings.TrimSpace(string(r.src[n.StartByte():c.EndByte()]))
 			r.report(c, Error, "%q is not a valid request line: a URL can't contain spaces", line)
 		}
 	}
