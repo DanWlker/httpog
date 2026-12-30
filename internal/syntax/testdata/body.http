@@ -18,3 +18,17 @@ POST http://example.com/upload
 Content-Type: text/plain
 
 < ./data.txt
+
+###
+POST http://example.com/mixed
+
+mid
+< ./f.txt
+end
+
+###
+POST http://example.com/only-file
+
+< ./a.json
+
+

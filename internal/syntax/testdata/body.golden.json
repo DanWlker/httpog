@@ -138,6 +138,74 @@
           "Handlers": null,
           "Outputs": null
         }
+      },
+      {
+        "Pos": {
+          "Line": 22,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 23,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/mixed"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            "mid",
+            {
+              "Pos": {
+                "Line": 26,
+                "Col": 1
+              },
+              "Path": "./f.txt"
+            },
+            "end"
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 29,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 30,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "POST",
+          "URL": [
+            "http://example.com/only-file"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            {
+              "Pos": {
+                "Line": 32,
+                "Col": 1
+              },
+              "Path": "./a.json"
+            }
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
       }
     ]
   },

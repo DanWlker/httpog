@@ -2,3 +2,7 @@ GET http://example.com/api
     /users
     ?page={{page}}
     &size=10
+
+###
+GET http://example.com/{{a}}
+  {{b}}

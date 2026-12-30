@@ -340,7 +340,8 @@ func joinURL(t Template) Template {
 			t[i] = Text(urlBreak.ReplaceAllString(string(s), ""))
 		}
 	}
-	return trimTemplate(t)
+	// `{{a}}` then `  {{b}}` on the next line leaves an empty Text between the two.
+	return trimTemplate(slices.DeleteFunc(t, func(p Part) bool { return p == Text("") }))
 }
 
 func (r *reader) body(n *ts.Node) Body {
@@ -351,16 +352,24 @@ func (r *reader) body(n *ts.Node) Body {
 			b = append(b, Text(r.src[at:end]))
 		}
 	}
+	// The line break before a `<` or `===` line belongs to that line, not to the text: `mid`
+	// then `< f.txt` sends `mid` and the file, as ijhttp does.
+	textBeforeLine := func(start uint) {
+		if start > at && r.src[start-1] == '\n' {
+			start--
+		}
+		text(start)
+	}
 	for _, c := range r.children(n) {
 		switch c.Kind() {
 		case "variable":
 			text(c.StartByte())
 			b = append(b, r.variable(&c))
 		case "input_file":
-			text(c.StartByte())
+			textBeforeLine(c.StartByte())
 			b = append(b, InputFile{Pos: pos(&c), Path: strings.TrimSpace(r.field(&c, "path"))})
 		case "message_separator":
-			text(c.StartByte())
+			textBeforeLine(c.StartByte())
 			// Checked here, not in run/: the actions are a fixed part of the file format, like
 			// escapes, not something that depends on what the client supports.
 			sep := MessageSeparator{Pos: pos(&c)}
@@ -389,6 +398,10 @@ func (r *reader) body(n *ts.Node) Body {
 	}
 	if s, ok := b[len(b)-1].(Text); ok {
 		b[len(b)-1] = Text(strings.TrimRight(string(s), " \t\f\n"))
+	}
+	// An end that held only blank lines, as after a last `< file` or `===`, is now empty.
+	if b = slices.DeleteFunc(b, func(p BodyPart) bool { return p == Text("") }); len(b) == 0 {
+		return nil
 	}
 	return b
 }

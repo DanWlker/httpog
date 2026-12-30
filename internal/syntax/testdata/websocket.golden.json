@@ -26,7 +26,7 @@
           "Version": "",
           "Headers": null,
           "Body": [
-            "first\n",
+            "first",
             {
               "Pos": {
                 "Line": 4,
@@ -34,7 +34,7 @@
               },
               "Action": "wait-for-server"
             },
-            "second\n",
+            "second",
             {
               "Pos": {
                 "Line": 6,
@@ -42,10 +42,44 @@
               },
               "Action": "send"
             },
-            "third\n",
+            "third",
             {
               "Pos": {
                 "Line": 8,
+                "Col": 1
+              },
+              "Action": "send"
+            }
+          ],
+          "Handlers": null,
+          "Outputs": null
+        }
+      },
+      {
+        "Pos": {
+          "Line": 10,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 11,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "WEBSOCKET",
+          "URL": [
+            "ws://example.com/trailing"
+          ],
+          "Version": "",
+          "Headers": null,
+          "Body": [
+            "one",
+            {
+              "Pos": {
+                "Line": 14,
                 "Col": 1
               },
               "Action": "send"
