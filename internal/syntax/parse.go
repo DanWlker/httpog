@@ -319,7 +319,8 @@ func (r *reader) template(n *ts.Node) Template {
 }
 
 // trimTemplate trims spaces from the start of the first part and the end of the last, when
-// those are Text. It writes into t, so pass only a template the caller owns.
+// those are Text. It writes into t, so pass only a template the caller owns. A template that
+// trims to nothing is nil, like a value that was never written (`X:`).
 func trimTemplate(t Template) Template {
 	if len(t) > 0 {
 		if s, ok := t[0].(Text); ok {
@@ -338,6 +339,9 @@ func trimTemplate(t Template) Template {
 				t[len(t)-1] = s
 			}
 		}
+	}
+	if len(t) == 0 {
+		return nil
 	}
 	return t
 }

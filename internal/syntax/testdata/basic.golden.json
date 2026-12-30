@@ -97,6 +97,48 @@
           "Handlers": null,
           "Outputs": null
         }
+      },
+      {
+        "Pos": {
+          "Line": 11,
+          "Col": 1
+        },
+        "Name": "",
+        "Runs": null,
+        "Request": {
+          "Pos": {
+            "Line": 12,
+            "Col": 1
+          },
+          "Directives": null,
+          "PreScripts": null,
+          "Method": "GET",
+          "URL": [
+            "http://example.com/empty-headers"
+          ],
+          "Version": "",
+          "Headers": [
+            {
+              "Pos": {
+                "Line": 13,
+                "Col": 1
+              },
+              "Name": "X-None",
+              "Value": null
+            },
+            {
+              "Pos": {
+                "Line": 14,
+                "Col": 1
+              },
+              "Name": "X-Blank",
+              "Value": null
+            }
+          ],
+          "Body": null,
+          "Handlers": null,
+          "Outputs": null
+        }
       }
     ]
   },

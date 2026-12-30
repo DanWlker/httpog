@@ -7,3 +7,8 @@ X-Empty:
 
 ###
 example.com/no-method
+
+###
+GET http://example.com/empty-headers
+X-None:
+X-Blank:    
