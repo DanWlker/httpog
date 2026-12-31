@@ -6,12 +6,11 @@ import (
 	"fmt"
 	"maps"
 	"os"
-	"path/filepath"
 	"slices"
 )
 
 // EnvVariables is the chosen environment's variables, each value as the JSON it was written as
-// (`-V`/`-P` values become JSON strings).
+// (`-V` values become JSON strings).
 type (
 	EnvVariables map[string]json.RawMessage
 	EnvMap       map[string]EnvVariables
@@ -62,51 +61,17 @@ func NewEnv(options ...Option) (EnvMap, error) {
 	return em, nil
 }
 
-func WithDefaultEnvFiles() Option {
+func WithFile(filepath string, shouldIgnoreErrors bool) Option {
 	return func(em EnvMap) error {
-		var shouldIgnoreErr bool
-		wd, err := os.Getwd()
+		err := LoadAndMerge(em, filepath)
 		if err != nil {
+			if shouldIgnoreErrors {
+				return ErrIgnored{error: err}
+			}
 			return err
 		}
 
-		public := filepath.Join(wd, PublicFileName)
-		private := filepath.Join(wd, PrivateFileName)
-		shouldIgnoreErr = true
-
-		errPub := LoadAndMerge(em, public)
-		errPriv := LoadAndMerge(em, private)
-
-		if errPub == nil && errPriv == nil {
-			return nil
-		}
-
-		switch {
-		case errors.Is(errPub, os.ErrNotExist) && errors.Is(errPriv, os.ErrNotExist):
-			err = fmt.Errorf("no environment file found: %s, %s", public, private)
-		case errPub != nil && errPriv != nil:
-			err = errors.Join(errPub, errPriv)
-		case errPub != nil:
-			if errors.Is(errPub, os.ErrNotExist) {
-				err = ErrPubFileNotFound
-				break
-			}
-
-			err = fmt.Errorf("error when loading public env file: %w", errPub)
-		case errPriv != nil:
-			if errors.Is(errPriv, os.ErrNotExist) {
-				err = ErrPrivateFileNotFound
-				break
-			}
-
-			err = fmt.Errorf("error when loading private env file: %w", errPriv)
-		}
-
-		if shouldIgnoreErr {
-			return ErrIgnored{error: err}
-		}
-
-		return err
+		return nil
 	}
 }
 
@@ -120,23 +85,14 @@ func WithVars(vars EnvVariables) Option {
 	}
 }
 
-func WithVarsByEnv(vars EnvMap) Option {
-	return func(em EnvMap) error {
-		for env, varsByEnv := range em {
-			if vars[env] == nil {
-				continue
-			}
-			maps.Copy(varsByEnv, vars[env])
-		}
-
-		return nil
-	}
-}
-
 // apparently into does not need to be a pointer
 func LoadAndMerge(into EnvMap, path string) error {
 	if into == nil {
 		return errors.New("LoadAndMerge: 'into' is nil")
+	}
+
+	if path == "" {
+		return errors.New("LoadAndMerge: 'path' is empty")
 	}
 
 	src, err := os.ReadFile(path)
