@@ -75,6 +75,9 @@ func WithFile(filepath string, optional bool) Option {
 		}
 
 		for env, envVariables := range pathEnvMap {
+			if envVariables == nil { // `"dev": null` unmarshals without an error
+				return fmt.Errorf("%s: environment %q must be a JSON object", filepath, env)
+			}
 			if em[env] == nil {
 				em[env] = EnvVariables{}
 			}
