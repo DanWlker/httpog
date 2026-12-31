@@ -280,11 +280,12 @@ func (r *reader) request(n *ts.Node) *Request {
 	return req
 }
 
-// variable reads `{{name}}`. An empty one, `{{}}` or `{{ }}`, is an error (decided 2026-12-24):
-// it can never resolve, and is almost always a typo. ijhttp sends it as written.
+// variable reads `{{name}}`, trimmed: `{{ a }}` is `{{a}}`, as in ijhttp. An empty one, `{{}}`
+// or `{{ }}`, is an error (decided 2026-12-24): it can never resolve, and is almost always a
+// typo. ijhttp sends it as written.
 func (r *reader) variable(n *ts.Node) Var {
-	v := Var{Pos: pos(n), Name: r.field(n, "name")}
-	if strings.TrimSpace(v.Name) == "" {
+	v := Var{Pos: pos(n), Name: strings.TrimSpace(r.field(n, "name"))}
+	if v.Name == "" {
 		r.report(n, Error, "empty variable %q: write a name between the braces", r.text(n))
 	}
 	return v

@@ -88,7 +88,22 @@
               },
               "Name": "host"
             },
-            "/"
+            "/?a=",
+            {
+              "Pos": {
+                "Line": 8,
+                "Col": 24
+              },
+              "Name": "a"
+            },
+            "\u0026b=",
+            {
+              "Pos": {
+                "Line": 8,
+                "Col": 34
+              },
+              "Name": "b"
+            }
           ],
           "Version": "",
           "Headers": null,

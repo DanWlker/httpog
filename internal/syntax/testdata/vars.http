@@ -5,7 +5,7 @@
 @emoji = \uD83D\uDE00
 @lone = a\uD83Db \uDE00 \uD83D\u0041
 
-GET http://{{host}}/
+GET http://{{host}}/?a={{ a }}&b={{	b  }}
 
 ### caller
 run #t (@a=line1\nline2, @b=x\"y)

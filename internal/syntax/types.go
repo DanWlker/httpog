@@ -104,7 +104,7 @@ type Part interface{ isPart() }
 
 type Text string
 
-// Var is `{{Name}}`. Name is the text between the braces, as written.
+// Var is `{{Name}}`. Name is the text between the braces, trimmed.
 type Var struct {
 	Pos  Pos
 	Name string
