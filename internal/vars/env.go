@@ -62,7 +62,7 @@ func NewEnv(options ...Option) (EnvMap, error) {
 	for _, o := range options {
 		err := o(em)
 		if err != nil {
-			if err, ok := errors.AsType[ErrIgnored](err); !ok {
+			if _, ok := errors.AsType[ErrIgnored](err); !ok {
 				return nil, err
 			}
 		}
@@ -122,9 +122,9 @@ func WithFiles(em EnvMap, public, private string) Option {
 	}
 }
 
-func WithVars(envMap EnvMap, vars EnvVariables) Option {
+func WithVars(vars EnvVariables) Option {
 	return func(em EnvMap) error {
-		for _, varsByEnv := range envMap {
+		for _, varsByEnv := range em {
 			maps.Copy(varsByEnv, vars)
 		}
 
@@ -132,9 +132,9 @@ func WithVars(envMap EnvMap, vars EnvVariables) Option {
 	}
 }
 
-func WithVarsByEnv(envMap EnvMap, vars EnvMap) Option {
+func WithVarsByEnv(vars EnvMap) Option {
 	return func(em EnvMap) error {
-		for env, varsByEnv := range envMap {
+		for env, varsByEnv := range em {
 			if vars[env] == nil {
 				continue
 			}
@@ -147,19 +147,26 @@ func WithVarsByEnv(envMap EnvMap, vars EnvMap) Option {
 
 // apparently into does not need to be a pointer
 func LoadAndMerge(into EnvMap, path string) error {
+	if into == nil {
+		return errors.New("LoadAndMerge: 'into' is nil")
+	}
+
 	src, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
 
 	pathEnvMap := EnvMap{}
-	err = json.Unmarshal(src, pathEnvMap)
+	err = json.Unmarshal(src, &pathEnvMap)
 	if err != nil {
 		return err
 	}
 
 	for env, envVariables := range pathEnvMap {
-		maps.Copy(pathEnvMap[env], envVariables)
+		if into[env] == nil {
+			into[env] = EnvVariables{}
+		}
+		maps.Copy(into[env], envVariables)
 	}
 
 	return nil
