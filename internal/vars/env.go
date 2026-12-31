@@ -26,9 +26,20 @@ type EnvOptions struct {
 	PrivateVars map[string]string // -P
 }
 
+type ErrIgnored struct {
+	error
+}
+
+func (i ErrIgnored) Error() string {
+	return fmt.Sprintf("ignored error: %s", i.error.Error())
+}
+
 var (
 	ErrPubFileNotFound     = errors.New("public env file cannot be found")
 	ErrPrivateFileNotFound = errors.New("private env file cannot be found")
+
+	PublicFileDefaultName  = "http-client.env.json"
+	PrivateFileDefaultName = "http-client.private.env.json"
 )
 
 func UseEnv(envMap EnvMap, env string) (EnvVariables, error) {
@@ -44,41 +55,98 @@ func UseEnv(envMap EnvMap, env string) (EnvVariables, error) {
 	return envVariables, nil
 }
 
-func LoadEnvFiles(o EnvOptions) (EnvMap, error) {
-	pub, priv := o.Public, o.Private
-	if pub == "" && priv == "" {
-		pub = filepath.Join(o.Dir, "http-client.env.json")
-		priv = filepath.Join(o.Dir, "http-client.private.env.json")
+type Option func(EnvMap) error
+
+func NewEnv(options ...Option) (EnvMap, error) {
+	em := EnvMap{}
+	for _, o := range options {
+		err := o(em)
+		if err != nil {
+			if err, ok := errors.AsType[ErrIgnored](err); !ok {
+				return nil, err
+			}
+		}
 	}
 
-	rootEnvMap := EnvMap{}
-	errPub := LoadAndMergeFile(rootEnvMap, pub)
-	errPriv := LoadAndMergeFile(rootEnvMap, priv)
+	return em, nil
+}
 
-	switch {
-	case errors.Is(errPub, os.ErrNotExist) && errors.Is(errPriv, os.ErrNotExist):
-		return nil, fmt.Errorf("no environment file found: %s, %s", pub, priv)
-	case errPub != nil && errPriv != nil:
-		return nil, errors.Join(errPub, errPriv)
-	case errPub != nil:
-		if errors.Is(errPub, os.ErrNotExist) {
-			return rootEnvMap, ErrPubFileNotFound
+func WithFiles(em EnvMap, public, private string) Option {
+	return func(em EnvMap) error {
+		var shouldIgnoreErr bool
+		if public == "" && private == "" {
+			wd, err := os.Getwd()
+			if err != nil {
+				return err
+			}
+
+			public = filepath.Join(wd, PublicFileDefaultName)
+			private = filepath.Join(wd, PrivateFileDefaultName)
+			shouldIgnoreErr = true
 		}
 
-		return rootEnvMap, fmt.Errorf("error when loading public env file: %w", errPub)
-	case errPriv != nil:
-		if errors.Is(errPriv, os.ErrNotExist) {
-			return rootEnvMap, ErrPrivateFileNotFound
+		errPub := LoadAndMerge(em, public)
+		errPriv := LoadAndMerge(em, private)
+
+		if errPub == nil && errPriv == nil {
+			return nil
 		}
 
-		return rootEnvMap, fmt.Errorf("error when loading private env file: %w", errPriv)
+		var err error
+		switch {
+		case errors.Is(errPub, os.ErrNotExist) && errors.Is(errPriv, os.ErrNotExist):
+			err = fmt.Errorf("no environment file found: %s, %s", public, private)
+		case errPub != nil && errPriv != nil:
+			err = errors.Join(errPub, errPriv)
+		case errPub != nil:
+			if errors.Is(errPub, os.ErrNotExist) {
+				err = ErrPubFileNotFound
+				break
+			}
+
+			err = fmt.Errorf("error when loading public env file: %w", errPub)
+		case errPriv != nil:
+			if errors.Is(errPriv, os.ErrNotExist) {
+				err = ErrPrivateFileNotFound
+				break
+			}
+
+			err = fmt.Errorf("error when loading private env file: %w", errPriv)
+		}
+
+		if shouldIgnoreErr {
+			return ErrIgnored{error: err}
+		}
+
+		return err
 	}
+}
 
-	return rootEnvMap, nil
+func WithVars(envMap EnvMap, vars EnvVariables) Option {
+	return func(em EnvMap) error {
+		for _, varsByEnv := range envMap {
+			maps.Copy(varsByEnv, vars)
+		}
+
+		return nil
+	}
+}
+
+func WithVarsByEnv(envMap EnvMap, vars EnvMap) Option {
+	return func(em EnvMap) error {
+		for env, varsByEnv := range envMap {
+			if vars[env] == nil {
+				continue
+			}
+			maps.Copy(varsByEnv, vars[env])
+		}
+
+		return nil
+	}
 }
 
 // apparently into does not need to be a pointer
-func LoadAndMergeFile(into EnvMap, path string) error {
+func LoadAndMerge(into EnvMap, path string) error {
 	src, err := os.ReadFile(path)
 	if err != nil {
 		return err
