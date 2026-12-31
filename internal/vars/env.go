@@ -16,18 +16,7 @@ type (
 	EnvMap       map[string]EnvVariables
 )
 
-type ErrIgnored struct {
-	error
-}
-
-func (i ErrIgnored) Error() string {
-	return fmt.Sprintf("ignored error: %s", i.error.Error())
-}
-
 var (
-	ErrPubFileNotFound     = errors.New("public env file cannot be found")
-	ErrPrivateFileNotFound = errors.New("private env file cannot be found")
-
 	PublicFileName  = "http-client.env.json"
 	PrivateFileName = "http-client.private.env.json"
 )
@@ -52,23 +41,44 @@ func NewEnv(options ...Option) (EnvMap, error) {
 	for _, o := range options {
 		err := o(em)
 		if err != nil {
-			if _, ok := errors.AsType[ErrIgnored](err); !ok {
-				return nil, err
-			}
+			return nil, err
 		}
 	}
 
 	return em, nil
 }
 
-func WithFile(filepath string, shouldIgnoreErrors bool) Option {
+// WithFile reads an env file into the map. When optional (a file looked for, not given with
+// -v/-p), a missing file is skipped; any other error, such as bad JSON, is still returned.
+func WithFile(filepath string, optional bool) Option {
 	return func(em EnvMap) error {
-		err := LoadAndMerge(em, filepath)
+		if em == nil {
+			return errors.New("WithFile: 'em' is nil")
+		}
+
+		if filepath == "" {
+			return errors.New("WithFile: 'filepath' is empty")
+		}
+
+		src, err := os.ReadFile(filepath)
 		if err != nil {
-			if shouldIgnoreErrors {
-				return ErrIgnored{error: err}
+			if optional && errors.Is(err, os.ErrNotExist) {
+				return nil
 			}
 			return err
+		}
+
+		pathEnvMap := EnvMap{}
+		err = json.Unmarshal(src, &pathEnvMap)
+		if err != nil {
+			return fmt.Errorf("%s: %w", filepath, err)
+		}
+
+		for env, envVariables := range pathEnvMap {
+			if em[env] == nil {
+				em[env] = EnvVariables{}
+			}
+			maps.Copy(em[env], envVariables)
 		}
 
 		return nil
@@ -77,41 +87,14 @@ func WithFile(filepath string, shouldIgnoreErrors bool) Option {
 
 func WithVars(vars EnvVariables) Option {
 	return func(em EnvMap) error {
+		if em == nil {
+			return errors.New("WithVars: 'em' is nil")
+		}
+
 		for _, varsByEnv := range em {
 			maps.Copy(varsByEnv, vars)
 		}
 
 		return nil
 	}
-}
-
-// apparently into does not need to be a pointer
-func LoadAndMerge(into EnvMap, path string) error {
-	if into == nil {
-		return errors.New("LoadAndMerge: 'into' is nil")
-	}
-
-	if path == "" {
-		return errors.New("LoadAndMerge: 'path' is empty")
-	}
-
-	src, err := os.ReadFile(path)
-	if err != nil {
-		return err
-	}
-
-	pathEnvMap := EnvMap{}
-	err = json.Unmarshal(src, &pathEnvMap)
-	if err != nil {
-		return err
-	}
-
-	for env, envVariables := range pathEnvMap {
-		if into[env] == nil {
-			into[env] = EnvVariables{}
-		}
-		maps.Copy(into[env], envVariables)
-	}
-
-	return nil
 }
